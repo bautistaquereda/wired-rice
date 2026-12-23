@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# wired-lock-noblur: stops the lock screen from blurring/dimming the wallpaper when the password box shows.
+#   sudo wired-lock-noblur           -> apply (also installs a dnf hook that re-applies it after plasma updates)
+#   sudo wired-lock-noblur --undo    -> restore the original files and remove the hook
+# Patches /usr/lib64/qt6/qml/org/kde/breeze/components/WallpaperFader.qml (+ its qmldir "prefer" line,
+# without that the copy compiled into the library is used and the file on disk is ignored).
+set -e
+[ "$EUID" -eq 0 ] || { echo "Run it with sudo: sudo wired-lock-noblur"; exit 1; }
+D=/usr/lib64/qt6/qml/org/kde/breeze/components
+F=$D/WallpaperFader.qml; Q=$D/qmldir
+BK=/var/lib/wired-login-backup/fader
+HOOK=/etc/dnf/libdnf5-plugins/actions.d/wired-lock-noblur.actions
+SELF=/usr/local/bin/wired-lock-noblur
+
+if [ "$1" = "--undo" ]; then
+  rm -f "$HOOK"
+  if rpm -V plasma-workspace >/dev/null 2>&1; then echo "files already original"
+  else dnf -y reinstall plasma-workspace >/dev/null && echo "plasma-workspace reinstalled (original files back)"; fi
+  rm -f "$SELF"; echo "lock screen blur restored"; exit 0
+fi
+
+[ -f "$F" ] && [ -f "$Q" ] || { echo "WallpaperFader not found, nothing to do"; exit 0; }
+mkdir -p "$BK"
+grep -q "wired" "$F" || cp -a "$F" "$BK/WallpaperFader.qml.orig"
+grep -q "^prefer " "$Q" && cp -a "$Q" "$BK/qmldir.orig"
+sed -i -E 's#radius: 50 \* wallpaperFader\.factor#radius: 0 /* wired: no blur */#' "$F"
+sed -i -E '/readonly property real (contrast|saturation|intensity):/ s#wallpaperFader\.factor#0 /* wired */#g' "$F"
+sed -i '/^prefer /d' "$Q"
+n=$(grep -c "wired" "$F" || true)
+[ "$n" -ge 4 ] && echo "lock screen: blur and dimming off ($n edits)" || echo "warning: only $n edits applied, the file may have changed upstream"
+
+# re-apply automatically after dnf updates plasma-workspace
+if [ "$0" != "$SELF" ]; then install -m 755 "$0" "$SELF"; fi
+if ! rpm -q libdnf5-plugin-actions >/dev/null 2>&1; then dnf -y install libdnf5-plugin-actions >/dev/null && echo "installed libdnf5-plugin-actions"; fi
+mkdir -p "$(dirname "$HOOK")"
+echo "post_transaction:plasma-workspace:in::$SELF" > "$HOOK"
+echo "dnf hook -> $HOOK"

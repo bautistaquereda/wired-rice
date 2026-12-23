@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# wired-workspace: abre los paneles del rice en el escritorio 2 ("Desktop 2", se ve como "desk 2")
+# y krohnkite los acomoda en mosaico: btop grande a la izquierda y el resto apilado.
+#   uso: wired-workspace         -> abre (o vuelve a) el espacio de trabajo
+#        wired-workspace close   -> cierra los paneles
+B=~/.local/bin
+q() { qdbus-qt6 org.kde.KWin /VirtualDesktopManager "$@"; }
+pat='--class=wired\.(btop|music|clock|cava|info)'
+
+if [ "$1" = close ]; then pkill -f -- "$pat"; exit 0; fi
+
+# escritorio 2: lo crea si no existe y se pasa a él
+wid() { qdbus-qt6 --literal org.kde.KWin /VirtualDesktopManager org.freedesktop.DBus.Properties.Get \
+          org.kde.KWin.VirtualDesktopManager desktops | grep -oE '"[0-9a-f-]{36}", "(Desktop 2|wired)"' | grep -oE '[0-9a-f-]{36}' | head -1; }
+id=$(wid)
+if [ -z "$id" ]; then
+  n=$(q org.kde.KWin.VirtualDesktopManager.count)
+  q org.kde.KWin.VirtualDesktopManager.createDesktop "$n" "Desktop 2" >/dev/null; sleep 0.5; id=$(wid)
+fi
+[ -n "$id" ] && q org.freedesktop.DBus.Properties.Set org.kde.KWin.VirtualDesktopManager current "$id"
+sleep 0.4
+
+# si ya están abiertos, alcanza con haber cambiado de escritorio
+pgrep -f -- "$pat" >/dev/null && exit 0
+
+open() { # clase título comando...   (FS=tamaño de letra opcional, por defecto 10)
+  local cls=$1 title=$2; shift 2
+  setsid -f ghostty --gtk-single-instance=false --class="wired.$cls" --title="$title" \
+     --font-size="${FS:-10}" -e "$@" >/dev/null 2>&1
+  sleep 0.5
+}
+# krohnkite pone cada ventana nueva como principal y empuja la anterior a la pila,
+# así que se abren al revés: la última (btop) queda grande.
+open cava  "wired::cava"  cava
+open info  "wired::info"  "$B/wired-info"
+open music "wired::music" "$B/wired-music"
+open clock "wired::clock" "$B/wired-clock"
+open btop  "wired::btop"  btop
+
+# una sola ventana principal (btop): baja el contador a 0 y lo sube a 1, así queda igual aunque se haya cambiado antes
+k() { qdbus-qt6 org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut "$1" >/dev/null; sleep 0.15; }
+sleep 0.6
+for _ in 1 2 3 4; do k KrohnkiteDecrease; done
+k KrohnkiteIncrease

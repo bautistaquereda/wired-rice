@@ -1,0 +1,90 @@
+/* ── wired pastel :: rofi ── */
+* {
+    bg:        #0b0a0f;
+    bg-alt:    #14121a;
+    fg:        #e8dde6;
+    dim:       #6e6470;
+    faint:     #2a2332;
+    pink:      #f5a9c8;
+    light:     #ffc4dc;
+    hot:       #e0607e;
+
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "JetBrains Mono 11";
+    margin: 0; padding: 0; spacing: 0;
+}
+
+window {
+    location:          center;
+    anchor:            center;
+    width:             540px;
+    background-color:  @bg;
+    border:            1px solid;
+    border-color:      @pink;
+    border-radius:     0;
+    padding:           14px 16px;
+}
+
+mainbox {
+    spacing:  10px;
+    children: [ "textbox-header", "inputbar", "textbox-rule", "listview", "textbox-rule2", "mode-switcher" ];
+}
+
+textbox-header {
+    content:    "+-- wired://launch ------------------- [esc] --+";
+    text-color: @dim;
+    expand:     false;
+}
+textbox-rule  { content: "-----------------------------------------------"; text-color: @faint; expand: false; }
+textbox-rule2 { content: "-----------------------------------------------"; text-color: @faint; expand: false; }
+
+inputbar {
+    spacing:  8px;
+    children: [ "prompt", "textbox-arrow", "entry", "num-filtered-rows", "textbox-slash", "num-rows" ];
+}
+prompt            { text-color: @pink; }
+textbox-arrow     { content: ">"; text-color: @pink; expand: false; }
+entry             { placeholder: "search..."; placeholder-color: @dim; cursor: text; text-color: @fg; }
+num-filtered-rows { text-color: @dim; expand: false; }
+textbox-slash     { content: "/"; text-color: @faint; expand: false; }
+num-rows          { text-color: @dim; expand: false; }
+
+listview {
+    lines:        9;
+    columns:      1;
+    fixed-height: true;
+    scrollbar:    true;
+    spacing:      2px;
+}
+scrollbar {
+    handle-width: 2px;
+    handle-color: @pink;
+    background-color: @faint;
+}
+
+element {
+    padding:  4px 8px;
+    spacing:  10px;
+    children: [ "element-icon", "element-text" ];
+}
+element-icon { size: 18px; vertical-align: 0.5; }
+element-text { vertical-align: 0.5; highlight: bold #ffc4dc; text-color: inherit; }
+
+element normal.normal,
+element alternate.normal { background-color: transparent; text-color: @fg; }
+element selected.normal  { background-color: @pink; text-color: #0b0a0f; }
+element normal.active,
+element alternate.active { text-color: @light; }
+element selected.active  { background-color: @light; text-color: #0b0a0f; }
+element normal.urgent,
+element alternate.urgent { text-color: @hot; }
+element selected.urgent  { background-color: @hot; text-color: #0b0a0f; }
+
+mode-switcher { spacing: 18px; }
+button          { text-color: @dim; padding: 0 2px; }
+button selected { text-color: @pink; }
+
+message { padding: 4px 0; }
+textbox { text-color: @fg; }
+error-message { padding: 12px; background-color: @bg; border: 1px solid; border-color: @hot; }

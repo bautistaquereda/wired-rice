@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+# wired-clock: reloj grande de 7 segmentos con líneas finas, se adapta al tamaño de la terminal
+import os, sys, time, shutil, signal
+PINK, DIM, FAINT, RST = "\x1b[38;2;245;169;200m", "\x1b[38;2;110;100;112m", "\x1b[38;2;42;35;50m", "\x1b[0m"
+SEG = {  # a b c d e f g
+    "0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc",
+    "5": "afgcd", "6": "afgedc", "7": "abc", "8": "abcdefg", "9": "abcdfg"}
+DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+MONTHS = ["january","february","march","april","may","june","july","august","september","october","november","december"]
+
+def digit(ch, w, h):
+    # segmentos con bloques: cada celda son 2 "píxeles" verticales (▀ arriba, ▄ abajo, █ ambos).
+    # verticales = 1 columna, horizontales = media fila -> mismo grosor a la vista.
+    W, R = w + 2, 2 * h + 3
+    Pp = 2 * R - 1; mid = (Pp - 1) // 2; bot = Pp - 1
+    g = [[False] * W for _ in range(2 * R)]
+    s = SEG[ch]
+    def hl(y):
+        for x in range(W): g[y][x] = True
+    def vl(x, y0, y1):
+        for y in range(y0, y1 + 1): g[y][x] = True
+    if "a" in s: hl(0)
+    if "g" in s: hl(mid)
+    if "d" in s: hl(bot)
+    if "f" in s: vl(0, 0, mid)
+    if "b" in s: vl(W - 1, 0, mid)
+    if "e" in s: vl(0, mid, bot)
+    if "c" in s: vl(W - 1, mid, bot)
+    rows = []
+    for r in range(R):
+        line = ""
+        for x in range(W):
+            t, u = g[2 * r][x], g[2 * r + 1][x]
+            line += "█" if t and u else "▀" if t else "▄" if u else " "
+        rows.append(line)
+    return rows
+
+def colon(on, h):
+    total = 2 * h + 3; rows = [" "] * total
+    if on: rows[1 + h // 2 + (h > 1)] = "█"; rows[total - 2 - h // 2 - (h > 1)] = "█"
+    return rows
+
+def render(on):
+    cols, lines = shutil.get_terminal_size((80, 24))
+    t = time.localtime(); hh, mm = time.strftime("%H", t), time.strftime("%M", t)
+    # escala según el espacio: ancho interno w, alto de cada mitad h
+    w = max(2, min(12, (cols - 14) // 4 - 3)); h = max(1, min(8, (lines - 5) // 2 - 1))
+    glyphs = [digit(hh[0], w, h), digit(hh[1], w, h), colon(on, h), digit(mm[0], w, h), digit(mm[1], w, h)]
+    big = ["  ".join(g[i] for g in glyphs) for i in range(len(glyphs[0]))]
+    date = f"{DAYS[t.tm_wday]}, {MONTHS[t.tm_mon - 1]} {t.tm_mday}"
+    sub = f"-- {date} :: {time.strftime('%S', t)}s --"
+    block = [PINK + r + RST for r in big]
+    if lines >= len(block) + 2: block += ["", DIM + sub.center(len(big[0])) + RST]
+    top = max(0, (lines - len(block)) // 2); left = max(0, (cols - len(big[0])) // 2)
+    out = ["\x1b[H\x1b[2J"] + ["\x1b[%d;%dH" % (top + i + 1, left + 1) + r for i, r in enumerate(block[:lines])]
+    sys.stdout.write("".join(out)); sys.stdout.flush()
+
+def main():
+    if "--once" in sys.argv:
+        render(True); return
+    sys.stdout.write("\x1b[?25l"); signal.signal(signal.SIGWINCH, lambda *a: render(True))
+    try:
+        tick = True
+        while True:
+            render(tick); tick = not tick
+            time.sleep(1 - (time.time() % 1))
+    except KeyboardInterrupt:
+        pass
+    finally:
+        sys.stdout.write(RST + "\x1b[?25h\x1b[2J\x1b[H")
+main()

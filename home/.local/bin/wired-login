@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# wired-login <imagen>: pone esa imagen como fondo de la pantalla de login (Plasma Login). Usar con sudo.
+set -e
+[ "$EUID" -eq 0 ] || { echo "Run it with sudo: sudo wired-login <image>"; exit 1; }
+[ -f "$1" ] || { echo "Not found: $1"; exit 1; }
+ext="${1##*.}"; dst="/var/lib/plasmalogin/wallpapers/wired.${ext,,}"
+cp -a /etc/plasmalogin.conf /etc/plasmalogin.conf.bak-wired 2>/dev/null || true
+install -D -o plasmalogin -g plasmalogin -m 644 "$1" "$dst"
+kwriteconfig6 --file /etc/plasmalogin.conf --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file://$dst"
+echo "login -> $dst"
+# keep the wired login wallpaper plugin in sync too
+kwriteconfig6 --file /etc/plasmalogin.conf --group Greeter --group Wallpaper --group org.wired.login --group General --key Image "file://$dst"

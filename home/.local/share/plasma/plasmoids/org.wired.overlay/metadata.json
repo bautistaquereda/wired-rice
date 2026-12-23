@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "org.wired.overlay",
+    "Name": "Wired Overlay",
+    "Description": "Transparent desktop overlay: wired protocol texts, clock, uptime and scanlines",
+    "Icon": "preferences-desktop-wallpaper",
+    "Authors": [{ "Name": "wired" }],
+    "License": "MIT",
+    "Version": "1.0",
+    "FormFactors": ["desktop"]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

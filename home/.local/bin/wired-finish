@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Crea el tema de iconos Papirus-Wired (Papirus-Dark con carpetas rosas) y aplica JetBrains Mono
+set -e
+SRC=/usr/share/icons/Papirus-Dark; COLOR=${1:-pink}
+[ -d "$SRC" ] || { echo "papirus-icon-theme is missing"; exit 1; }
+T=~/.local/share/icons/Papirus-Wired; rm -rf "$T"; mkdir -p "$T"
+for d in "$SRC"/*/; do
+  s=$(basename "$d")
+  [ -d "$d/places" ] || { ln -s "$(realpath "$d")" "$T/$s"; continue; }
+  mkdir -p "$T/$s"
+  for sub in "$d"*/; do n=$(basename "$sub"); [ "$n" = places ] || ln -s "$(realpath "$sub")" "$T/$s/$n"; done
+  P="$T/$s/places"; mkdir -p "$P"; R=$(realpath "$d/places")
+  for f in "$R"/*; do ln -s "$f" "$P/$(basename "$f")"; done
+  for f in "$R"/*-"$COLOR"*.svg; do
+    [ -e "$f" ] || continue; n=$(basename "$f"); ln -sfn "$f" "$P/${n/-$COLOR/}"
+  done
+  # alias (inode-directory, folder-*, etc.) que terminan apuntando al azul -> rosa
+  for l in "$P"/*; do
+    t=$(readlink -f "$l"); b=$(basename "$t")
+    case "$b" in *-blue*) c="$(dirname "$t")/${b/-blue/-$COLOR}"; [ -e "$c" ] && ln -sfn "$c" "$l";; esac
+  done
+done
+sed -e 's/^Name=.*/Name=Papirus-Wired/' -e 's/^Inherits=.*/Inherits=Papirus-Dark,breeze-dark,hicolor/' "$SRC/index.theme" > "$T/index.theme"
+rm -f ~/.cache/icon-cache.kcache
+/usr/libexec/plasma-changeicons Papirus-Wired >/dev/null 2>&1 || kwriteconfig6 --file kdeglobals --group Icons --key Theme Papirus-Wired
+fc-list | grep -qi "JetBrains Mono" && kwriteconfig6 --file kdeglobals --group General --key fixed "JetBrains Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+echo "done: Papirus-Wired ($COLOR)"

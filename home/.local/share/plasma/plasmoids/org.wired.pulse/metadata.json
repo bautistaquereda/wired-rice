@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "org.wired.pulse",
+    "Name": "Wired Pulse",
+    "Description": "Uptime, load and host in the desktop corner",
+    "Icon": "utilities-system-monitor",
+    "Authors": [{ "Name": "wired" }],
+    "License": "MIT",
+    "Version": "1.0",
+    "Category": "System Information"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "org.wired.dock",
+    "Name": "Wired Dock",
+    "Description": "ASCII text task manager",
+    "Icon": "preferences-system-windows",
+    "Authors": [{ "Name": "wired" }],
+    "Version": "1.0",
+    "License": "GPL-2.0+"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

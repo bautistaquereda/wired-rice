@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "org.wired.stats",
+    "Name": "Wired Stats",
+    "Description": "CPU, RAM, temperature and network with pink bars",
+    "Icon": "utilities-system-monitor",
+    "Authors": [{ "Name": "wired" }],
+    "Version": "1.0",
+    "License": "GPL-2.0+"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

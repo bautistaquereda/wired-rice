@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+# wired-ascii <imagen.png> [columnas]: convierte una imagen (con transparencia) en ASCII truecolor para fastfetch
+import sys, os
+from PIL import Image, ImageFilter, ImageOps
+src = sys.argv[1]; cols = int(sys.argv[2]) if len(sys.argv) > 2 else 44
+rows = round(cols * 0.5)                      # las celdas de la terminal son ~2:1
+ramp = " .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
+im = Image.open(src).convert("RGBA")
+# supersampling 4x4 por celda y realce de bordes para más detalle
+big = im.resize((cols * 4, rows * 4), Image.LANCZOS)
+lum = Image.new("L", big.size)
+r, g, b, a = big.split()
+gray = Image.merge("RGB", (r, g, b)).convert("L")
+lum = Image.composite(gray, Image.new("L", big.size, 0), a)
+edges = lum.filter(ImageFilter.FIND_EDGES)
+lum = Image.blend(lum, ImageOps.autocontrast(edges), 0.25)
+small_l = lum.resize((cols, rows), Image.BOX)
+small_c = im.resize((cols, rows), Image.LANCZOS)
+lo, hi = small_l.getextrema()
+out = []
+for y in range(rows):
+    line, last = "", None
+    for x in range(cols):
+        v = (small_l.getpixel((x, y)) - lo) / max(1, hi - lo)
+        cr, cg, cb, ca = small_c.getpixel((x, y))
+        if ca < 18 or v < 0.04:
+            line += " "; continue
+        ch = ramp[min(len(ramp) - 1, int(v ** 0.85 * (len(ramp) - 1)))]
+        k = 0.75 + 0.45 * v                         # brillo según densidad
+        col = tuple(min(255, int(c * k)) for c in (cr, cg, cb))
+        if col != last:
+            line += "\x1b[38;2;%d;%d;%dm" % col; last = col
+        line += ch
+    out.append(line.rstrip() + "\x1b[0m")
+sys.stdout.write("\n".join(out) + "\n")

@@ -1,0 +1,181 @@
+[ColorEffects:Disabled]
+ChangeSelectionColor=
+Color=20,18,26
+ColorAmount=0.3
+ColorEffect=2
+ContrastAmount=0.5
+ContrastEffect=1
+Enable=
+IntensityAmount=-0.4
+IntensityEffect=0
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color=11,10,15
+ColorAmount=0.1
+ColorEffect=2
+ContrastAmount=0.2
+ContrastEffect=1
+Enable=true
+IntensityAmount=0
+IntensityEffect=0
+
+[Colors:Button]
+BackgroundAlternate=171,50,72
+BackgroundNormal=28,25,36
+DecorationFocus=233,61,88
+DecorationHover=233,61,88
+ForegroundActive=233,61,88
+ForegroundInactive=138,127,140
+ForegroundLink=246,189,194
+ForegroundNegative=224,96,126
+ForegroundNeutral=230,201,154
+ForegroundNormal=232,221,230
+ForegroundPositive=159,201,168
+ForegroundVisited=184,161,217
+
+[Colors:Complementary]
+BackgroundAlternate=11,10,15
+BackgroundNormal=11,10,15
+DecorationFocus=233,61,88
+DecorationHover=233,61,88
+ForegroundActive=233,61,88
+ForegroundInactive=138,127,140
+ForegroundLink=233,61,88
+ForegroundNegative=224,96,126
+ForegroundNeutral=230,201,154
+ForegroundNormal=232,221,230
+ForegroundPositive=159,201,168
+ForegroundVisited=184,161,217
+
+[Colors:Header]
+BackgroundAlternate=11,10,15
+BackgroundNormal=14,12,19
+DecorationFocus=233,61,88
+DecorationHover=233,61,88
+ForegroundActive=233,61,88
+ForegroundInactive=138,127,140
+ForegroundLink=233,61,88
+ForegroundNegative=224,96,126
+ForegroundNeutral=230,201,154
+ForegroundNormal=232,221,230
+ForegroundPositive=159,201,168
+ForegroundVisited=184,161,217
+
+[Colors:Header][Inactive]
+BackgroundAlternate=20,18,26
+BackgroundNormal=11,10,15
+DecorationFocus=245,169,200
+DecorationHover=245,169,200
+ForegroundActive=245,169,200
+ForegroundInactive=138,127,140
+ForegroundLink=245,169,200
+ForegroundNegative=224,96,126
+ForegroundNeutral=230,201,154
+ForegroundNormal=232,221,230
+ForegroundPositive=159,201,168
+ForegroundVisited=184,161,217
+
+[Colors:Selection]
+BackgroundAlternate=167,46,67
+BackgroundNormal=167,46,67
+DecorationFocus=233,61,88
+DecorationHover=233,61,88
+ForegroundActive=233,61,88
+ForegroundInactive=255,255,255
+ForegroundLink=170,45,64
+ForegroundNegative=120,20,50
+ForegroundNeutral=90,60,20
+ForegroundNormal=255,255,255
+ForegroundPositive=30,80,45
+ForegroundVisited=70,40,90
+
+[Colors:Tooltip]
+BackgroundAlternate=20,18,26
+BackgroundNormal=20,18,26
+DecorationFocus=233,61,88
+DecorationHover=233,61,88
+ForegroundActive=233,61,88
+ForegroundInactive=138,127,140
+ForegroundLink=246,189,194
+ForegroundNegative=224,96,126
+ForegroundNeutral=230,201,154
+ForegroundNormal=232,221,230
+ForegroundPositive=159,201,168
+ForegroundVisited=184,161,217
+
+[Colors:View]
+BackgroundAlternate=18,16,23
+BackgroundNormal=14,13,19
+DecorationFocus=233,61,88
+DecorationHover=233,61,88
+ForegroundActive=233,61,88
+ForegroundInactive=138,127,140
+ForegroundLink=233,61,88
+ForegroundNegative=224,96,126
+ForegroundNeutral=230,201,154
+ForegroundNormal=232,221,230
+ForegroundPositive=159,201,168
+ForegroundVisited=184,161,217
+
+[Colors:Window]
+BackgroundAlternate=20,18,26
+BackgroundNormal=11,10,15
+DecorationFocus=233,61,88
+DecorationHover=233,61,88
+ForegroundActive=233,61,88
+ForegroundInactive=138,127,140
+ForegroundLink=233,61,88
+ForegroundNegative=224,96,126
+ForegroundNeutral=230,201,154
+ForegroundNormal=232,221,230
+ForegroundPositive=159,201,168
+ForegroundVisited=184,161,217
+
+[General]
+AccentColor=233,61,88
+ColorScheme=WiredPastel
+ColorSchemeHash=8bfc67a1ae56b7a23a02befb249582ad1d9919a4
+LastUsedCustomAccentColor=233,61,88
+fixed=JetBrains Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+font=JetBrains Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=JetBrains Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=JetBrains Mono,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=JetBrains Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+
+[Icons]
+Theme=Papirus-Wired-Pink
+
+[KDE]
+LookAndFeelPackage=org.fedoraproject.fedoradark.desktop
+contrast=4
+frameContrast=0.2
+
+[KFileDialog Settings]
+Allow Expansion=false
+Automatically select filename extension=true
+Breadcrumb Navigation=true
+Decoration position=2
+Show Full Path=false
+Show Inline Previews=true
+Show Preview=false
+Show Speedbar=true
+Show hidden files=false
+Sort by=Name
+Sort directories first=true
+Sort hidden files last=false
+Sort reversed=false
+Speedbar Width=148
+View Style=DetailTree
+
+[Sounds]
+Theme=freedesktop
+
+[WM]
+activeBackground=14,12,19
+activeBlend=245,169,200
+activeFont=JetBrains Mono,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1
+activeForeground=245,169,200
+inactiveBackground=11,10,15
+inactiveBlend=60,52,64
+inactiveForeground=110,100,112

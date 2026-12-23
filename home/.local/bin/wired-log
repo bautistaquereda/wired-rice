@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+# wired-log: live system journal ("terminal del Wired"), colored by priority. q / ctrl+c quits.
+import os, sys, json, shutil, signal, subprocess, time, select, termios, tty, collections
+P, L, F, D, X, H, Y, R = ("\x1b[38;2;245;169;200m", "\x1b[38;2;255;196;220m", "\x1b[38;2;232;221;230m",
+                          "\x1b[38;2;110;100;112m", "\x1b[38;2;74;66;82m", "\x1b[38;2;224;96;126m",
+                          "\x1b[38;2;232;200;140m", "\x1b[0m")
+
+HIST = collections.deque(maxlen=400)
+
+def redraw(*_):
+    # full redraw from history (used at start and whenever the panel is resized)
+    cols, lines = shutil.get_terminal_size((80, 24))
+    sys.stdout.write("\x1b[r\x1b[2J"); header()
+    body = [fmt(e, cols) for e in list(HIST)[-(lines - 1):]]
+    sys.stdout.write("\x1b[2;1H" + "\n".join(body)); sys.stdout.flush()
+
+def header():
+    cols, lines = shutil.get_terminal_size((80, 24))
+    title = f"+-- {P}wired://log{D} "
+    tail = " journal -f --+"
+    sys.stdout.write("\x1b[H\x1b[2K" + D + title + "-" * max(1, cols - 15 - len(tail) - 1) + tail + R)
+    sys.stdout.write(f"\x1b[2;{lines}r")   # scroll region below the header
+    sys.stdout.flush()
+
+def fmt(e, cols):
+    try: ts = time.strftime("%H:%M:%S", time.localtime(int(e.get("__REALTIME_TIMESTAMP", "0")) / 1e6))
+    except Exception: ts = "--:--:--"
+    who = (e.get("SYSLOG_IDENTIFIER") or e.get("_COMM") or "?")
+    who = who if isinstance(who, str) else "?"
+    msg = e.get("MESSAGE", "")
+    if isinstance(msg, list): msg = bytes(msg).decode("utf-8", "replace")
+    msg = " ".join(str(msg).split())
+    pr = int(e.get("PRIORITY", 6) or 6)
+    mc = H if pr <= 3 else Y if pr == 4 else F if pr <= 5 else D
+    tag = "!!" if pr <= 3 else "! " if pr == 4 else "> "
+    room = max(10, cols - 8 - 2 - 15 - 3)
+    if len(msg) > room: msg = msg[: room - 1] + "…"
+    return f"{X}{ts}{R} {mc}{tag}{R}{P}{who[:14]:<14}{R} {mc}{msg}{R}"
+
+def main():
+    p = subprocess.Popen(["journalctl", "-f", "-n", "60", "-o", "json", "--no-pager"],
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1)
+    fd = sys.stdin.fileno(); old = termios.tcgetattr(fd); tty.setcbreak(fd)
+    sys.stdout.write("\x1b[?25l"); redraw()
+    signal.signal(signal.SIGWINCH, redraw)
+    first = True
+    try:
+        while True:
+            r, _, _ = select.select([p.stdout, sys.stdin], [], [], 1)
+            if sys.stdin in r and sys.stdin.read(1) in "qQ": break
+            if p.stdout in r:
+                line = p.stdout.readline()
+                if not line: break
+                try: e = json.loads(line)
+                except Exception: continue
+                HIST.append(e)
+                cols, lines = shutil.get_terminal_size((80, 24))
+                n = len(HIST)
+                if n == 1: sys.stdout.write("\x1b[2;1H" + fmt(e, cols))
+                elif n <= lines - 1: sys.stdout.write("\n" + fmt(e, cols))
+                else: sys.stdout.write(f"\x1b[{lines};1H\n" + fmt(e, cols))
+                sys.stdout.flush()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        p.terminate(); termios.tcsetattr(fd, termios.TCSADRAIN, old)
+        sys.stdout.write(R + "\x1b[r\x1b[?25h\x1b[2J\x1b[H")
+main()

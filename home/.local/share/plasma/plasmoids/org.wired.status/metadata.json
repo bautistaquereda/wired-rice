@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "org.wired.status",
+    "Name": "Wired Status",
+    "Description": "Volume, wifi, bluetooth and battery in ASCII",
+    "Icon": "preferences-system",
+    "Authors": [{ "Name": "wired" }],
+    "Version": "1.0",
+    "License": "GPL-2.0+"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

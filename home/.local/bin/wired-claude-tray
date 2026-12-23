@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+# wired-claude-tray: paints the Claude desktop tray icon pink (run again after Claude updates; restart Claude to see it)
+# keeps the shape (alpha) of whatever icon is there and fills it with the wired pink, so it needs no backup.
+import os
+from PIL import Image
+R = os.path.expanduser("~/.local/lib/claude-desktop/resources")
+for n in ("TrayIconLinux.png", "TrayIconLinux-Dark.png"):
+    p = os.path.join(R, n)
+    if not os.path.exists(p): print("not found:", p); continue
+    im = Image.open(p).convert("RGBA")
+    out = Image.new("RGBA", im.size); out.putdata([(0xf5, 0xa9, 0xc8, a) for (_, _, _, a) in im.get_flattened_data()]); out.save(p)
+    print("pink:", n)

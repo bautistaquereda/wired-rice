@@ -1,0 +1,8 @@
+[Common]
+OutlineIntensity=OutlineMaximum
+ShadowColor=245,169,200
+ShadowSize=ShadowSmall
+ShadowStrength=255
+
+[Windeco]
+OutlineIntensity=OutlineMaximum

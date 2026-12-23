@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Wired Launcher
+Comment=App launcher (rofi), wired style
+Exec=rofi -show drun
+Icon=wired-navi-pixel
+NoDisplay=true
+Terminal=false
+X-KDE-Shortcuts=Ctrl+Alt+B

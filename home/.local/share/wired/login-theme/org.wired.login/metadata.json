@@ -1,0 +1,13 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "KPlugin": {
+    "Id": "org.wired.login",
+    "Name": "Wired Login",
+    "Description": "Wallpaper with block clock, date and wired texts (made for the login screen)",
+    "Icon": "preferences-desktop-wallpaper",
+    "Authors": [{ "Name": "wired" }],
+    "License": "MIT",
+    "Version": "1.0"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

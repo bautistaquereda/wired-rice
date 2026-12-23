@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+# wired-info: small system info panel with the NAVI logo (from your wallpaper) in ASCII.
+# Redraws every 30 s and when the terminal is resized.
+import os, sys, time, shutil, signal, subprocess, platform, re
+P, F, D, R = "\x1b[38;2;245;169;200m", "\x1b[38;2;232;221;230m", "\x1b[38;2;110;100;112m", "\x1b[0m"
+LOGO_SRC = os.path.expanduser("~/.config/fastfetch/navi.png")
+CACHE = os.path.expanduser("~/.cache/wired"); os.makedirs(CACHE, exist_ok=True)
+ANSI = re.compile(r"\x1b\[[0-9;]*m")
+
+def logo(cols):
+    path = os.path.join(CACHE, f"navi-{cols}.txt")
+    if not os.path.exists(path):
+        try:
+            out = subprocess.run([os.path.expanduser("~/.local/bin/wired-ascii"), LOGO_SRC, str(cols)],
+                                 capture_output=True, text=True, timeout=10).stdout
+            open(path, "w").write(out)
+        except Exception:
+            return []
+    lines = open(path).read().rstrip("\n").split("\n")
+    # trim fully blank rows at top/bottom so the logo sits tight
+    while lines and not ANSI.sub("", lines[0]).strip(): lines.pop(0)
+    while lines and not ANSI.sub("", lines[-1]).strip(): lines.pop()
+    return [l + R for l in lines]
+
+def uptime():
+    s = int(float(open("/proc/uptime").read().split()[0])); d, h, m = s // 86400, s % 86400 // 3600, s % 3600 // 60
+    return (f"{d}d " if d else "") + f"{h}h {m}m"
+
+def info():
+    osr = {}
+    for l in open("/etc/os-release"):
+        if "=" in l: k, v = l.rstrip().split("=", 1); osr[k] = v.strip('"')
+    kv = [("os", f"{osr.get('ID', 'linux')} {osr.get('VERSION_ID', '')}".strip()),
+          ("kernel", ".".join(platform.release().split(".")[:3])),
+          ("wm", "kwin + krohnkite"), ("shell", os.path.basename(os.environ.get("SHELL", "sh"))),
+          ("term", "ghostty"), ("up", uptime())]
+    host = platform.node().split(".")[0]
+    rows = [f"{D}+-- {P}{os.environ.get('USER', 'user')}{D}@{F}{host} {D}--+{R}"]
+    rows += [f"{P}{k:<7}{R} {F}{v}{R}" for k, v in kv]
+    rows.append("")
+    rows.append(" ".join(f"\x1b[3{c}m●" for c in range(8)) + R)
+    rows.append(" ".join(f"\x1b[9{c}m●" for c in range(8)) + R)
+    return rows
+
+def draw(*_):
+    cols, lines = shutil.get_terminal_size((80, 24))
+    text = info()
+    # logo size: as tall as the panel allows (cells are ~2:1, so width = 2 x height), leaving room for the text
+    lw = min(2 * max(0, lines - 1), 36, cols - 34)
+    lw -= lw % 2
+    lg = logo(lw) if lw >= 12 else []
+    lwid = max((len(ANSI.sub("", l)) for l in lg), default=0)
+    n = max(len(lg), len(text))
+    top_t = max(0, (n - len(text)) // 2); top_l = max(0, (n - len(lg)) // 2)
+    out = []
+    for i in range(n):
+        l = lg[i - top_l] if 0 <= i - top_l < len(lg) else ""
+        l += " " * (lwid - len(ANSI.sub("", l)))
+        t = text[i - top_t] if 0 <= i - top_t < len(text) else ""
+        out.append(" " + l + ("   " if lg else " ") + t)
+    sys.stdout.write("\x1b[H\x1b[2J" + "\n".join(out[:lines])); sys.stdout.flush()
+
+if "--once" in sys.argv:
+    draw(); print(); sys.exit()
+sys.stdout.write("\x1b[?25l")
+signal.signal(signal.SIGWINCH, draw)
+try:
+    while True:
+        draw(); time.sleep(30)
+except KeyboardInterrupt:
+    pass
+finally:
+    sys.stdout.write(R + "\x1b[?25h\x1b[2J\x1b[H")

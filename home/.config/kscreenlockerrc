@@ -1,0 +1,16 @@
+[Daemon]
+Autolock=false
+Timeout=0
+
+[Greeter]
+WallpaperPlugin=org.wired.lock
+
+[Greeter][LnF][General]
+alwaysShowClock=false
+
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///home/sh1zzen/Imágenes/wallpapers/61352_serial_experiments_lain.jpg
+PreviewImage=file:///home/sh1zzen/Imágenes/wallpapers/61352_serial_experiments_lain.jpg
+
+[Greeter][Wallpaper][org.wired.lock][General]
+Image=file:///home/sh1zzen/Imágenes/wallpapers/61352_serial_experiments_lain.jpg

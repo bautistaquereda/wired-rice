@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# wired-login-theme: installs the wired look on the Plasma Login screen.
+#   sudo wired-login-theme          -> install
+#   sudo wired-login-theme --undo   -> restore what was there before
+# Installs: wallpaper plugin org.wired.login (block clock + texts), "Wired-Login" thin pink icons,
+# your colors/fonts for the login user, and hides the stock centered clock.
+set -e
+[ "$EUID" -eq 0 ] || { echo "Run it with sudo: sudo wired-login-theme"; exit 1; }
+ST=/home/sh1zzen/.local/share/wired/login-theme
+CONF=/etc/plasmalogin.conf
+LH=$(getent passwd plasmalogin | cut -d: -f6); LH=${LH:-/var/lib/plasmalogin}
+BK=/var/lib/wired-login-backup
+K() { kwriteconfig6 --file "$CONF" "$@"; }
+
+if [ "$1" = "--undo" ]; then
+  [ -d "$BK" ] || { echo "No backup found in $BK"; exit 1; }
+  cp -a "$BK/plasmalogin.conf" "$CONF"
+  if [ -f "$BK/kdeglobals" ]; then install -o plasmalogin -g plasmalogin -m 644 "$BK/kdeglobals" "$LH/.config/kdeglobals"
+  else rm -f "$LH/.config/kdeglobals"; fi
+  rm -rf /usr/share/plasma/wallpapers/org.wired.login /usr/share/icons/Wired-Login
+  echo "login screen restored (takes effect on next login screen)"; exit 0
+fi
+
+[ -d "$ST/org.wired.login" ] && [ -d "$ST/Wired-Login" ] && [ -f "$ST/kdeglobals" ] || { echo "Missing files in $ST"; exit 1; }
+# backup once (keeps the original Fedora state)
+if [ ! -d "$BK" ]; then
+  mkdir -p "$BK"; cp -a "$CONF" "$BK/plasmalogin.conf"
+  [ -f "$LH/.config/kdeglobals" ] && cp -a "$LH/.config/kdeglobals" "$BK/kdeglobals"
+fi
+rm -rf /usr/share/plasma/wallpapers/org.wired.login /usr/share/icons/Wired-Login
+cp -r "$ST/org.wired.login" /usr/share/plasma/wallpapers/
+cp -r "$ST/Wired-Login" /usr/share/icons/
+chmod -R a+rX /usr/share/plasma/wallpapers/org.wired.login /usr/share/icons/Wired-Login
+install -d -o plasmalogin -g plasmalogin "$LH/.config"
+install -o plasmalogin -g plasmalogin -m 644 "$ST/kdeglobals" "$LH/.config/kdeglobals"
+img=$(kreadconfig6 --file "$CONF" --group Greeter --group Wallpaper --group org.kde.image --group General --key Image)
+K --group Greeter --key WallpaperPluginId org.wired.login
+K --group Greeter --key ShowClock false
+[ -n "$img" ] && K --group Greeter --group Wallpaper --group org.wired.login --group General --key Image "$img"
+echo "login screen -> wired (wallpaper: ${img:-none}). You'll see it next time you log out or reboot."

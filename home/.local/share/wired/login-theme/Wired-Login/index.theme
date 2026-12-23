@@ -1,0 +1,33 @@
+[Icon Theme]
+Name=Wired Login
+Comment=Thin pink line icons for the login screen
+Inherits=Papirus-Dark,breeze-dark,hicolor
+Directories=scalable/actions,scalable/devices,scalable/apps,scalable/status
+
+[scalable/actions]
+Size=32
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Actions
+
+[scalable/devices]
+Size=32
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Devices
+
+[scalable/apps]
+Size=32
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Applications
+
+[scalable/status]
+Size=32
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Status

@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [{ "Name": "wired" }],
+        "Category": "Window Open/Close Animation",
+        "Description": "Windows flicker in with a short, light glitch and fade out the same way",
+        "EnabledByDefault": false,
+        "Icon": "preferences-system-windows-effect-glide",
+        "Id": "wired_glitch",
+        "License": "MIT",
+        "Name": "Wired Glitch",
+        "Version": "1.0"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "toplevel-open-close-animation",
+    "X-Plasma-API": "javascript"
+}

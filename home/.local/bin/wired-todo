@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+# wired-todo: ascii task list. keys: a add · enter/space toggle · d delete · j/k or arrows move · q quit
+# tasks live in ~/.local/share/wired/todo.txt (one per line, "[x] " or "[ ] " prefix), editable by hand too.
+import os, sys, shutil, signal, select, termios, tty
+P, L, F, D, X, R = ("\x1b[38;2;245;169;200m", "\x1b[38;2;255;196;220m", "\x1b[38;2;232;221;230m",
+                    "\x1b[38;2;110;100;112m", "\x1b[38;2;74;66;82m", "\x1b[0m")
+INV = "\x1b[48;2;245;169;200m\x1b[38;2;11;10;15m"
+PATH = os.path.expanduser("~/.local/share/wired/todo.txt")
+os.makedirs(os.path.dirname(PATH), exist_ok=True)
+
+def load():
+    items = []
+    if os.path.exists(PATH):
+        for l in open(PATH, encoding="utf-8"):
+            l = l.rstrip("\n")
+            if not l.strip(): continue
+            done = l.startswith("[x]"); text = l[4:] if l[:3] in ("[x]", "[ ]") else l
+            items.append([done, text.strip()])
+    return items
+
+def save(items):
+    with open(PATH, "w", encoding="utf-8") as f:
+        for d, t in items: f.write(("[x] " if d else "[ ] ") + t + "\n")
+
+items = load(); sel = 0; mode = "list"; buf = ""
+
+def draw(*_):
+    global sel
+    cols, lines = shutil.get_terminal_size((60, 12))
+    done = sum(1 for d, _ in items if d)
+    tail = f" {done}/{len(items)} --+"
+    out = [D + f"+-- {P}todo{D} " + "-" * max(1, cols - 12 - len(tail)) + tail + R]
+    room = max(1, lines - 3)
+    sel = max(0, min(sel, len(items) - 1)) if items else 0
+    top = max(0, min(sel - room // 2, len(items) - room))
+    if not items: out.append(f"{D}  -- empty. press [{P}a{D}] to add a task --{R}")
+    for i, (d, t) in enumerate(items[top: top + room], start=top):
+        box = f"{P}[x]{R}" if d else f"{D}[ ]{R}"
+        txt = t[: cols - 8]
+        line = f" {box} " + (f"{X}{txt}{R}" if d else f"{F}{txt}{R}")
+        if i == sel and mode == "list":
+            line = f" {INV}{'[x]' if d else '[ ]'} {txt}{' ' * max(0, cols - 7 - len(txt))}{R}"
+        out.append(line)
+    while len(out) < lines - 1: out.append("")
+    if mode == "add":
+        out.append(f"{P}+ {F}{buf}{L}_{R}")
+    else:
+        keys = [("a", "add"), ("spc", "done"), ("d", "del"), ("j/k", "move"), ("J/K", "reorder"), ("q", "quit")]
+        line, n = "", 0
+        for k, v in keys:
+            piece = len(k) + len(v) + 5
+            if n + piece > cols: break
+            line += f"{D}[{P}{k}{D}] {v}  "; n += piece
+        out.append(line + R)
+    sys.stdout.write("\x1b[H\x1b[2J" + "\n".join(out[:lines])); sys.stdout.flush()
+
+def main():
+    global sel, mode, buf, items
+    if "--once" in sys.argv: draw(); print(); return
+    fd = sys.stdin.fileno(); old = termios.tcgetattr(fd); tty.setcbreak(fd)
+    sys.stdout.write("\x1b[?25l"); signal.signal(signal.SIGWINCH, draw); draw()
+    mtime = os.path.getmtime(PATH) if os.path.exists(PATH) else 0
+    try:
+        while True:
+            r, _, _ = select.select([sys.stdin], [], [], 2)
+            if not r:   # reload if edited elsewhere
+                m = os.path.getmtime(PATH) if os.path.exists(PATH) else 0
+                if m != mtime and mode == "list": items = load(); mtime = m; draw()
+                continue
+            k = os.read(fd, 8).decode("utf-8", "ignore")
+            if mode == "add":
+                if k in ("\r", "\n"):
+                    if buf.strip(): items.append([False, buf.strip()]); sel = len(items) - 1; save(items)
+                    buf = ""; mode = "list"
+                elif k == "\x1b": buf = ""; mode = "list"
+                elif k in ("\x7f", "\b"): buf = buf[:-1]
+                elif k.isprintable(): buf += k
+            else:
+                if k in ("q", "Q"): break
+                elif k == "a": mode = "add"; buf = ""
+                elif k in (" ", "\r", "\n", "x") and items: items[sel][0] = not items[sel][0]; save(items)
+                elif k == "d" and items: items.pop(sel); save(items)
+                elif k in ("j", "\x1b[B"): sel += 1
+                elif k in ("k", "\x1b[A"): sel -= 1
+                elif k == "J" and sel < len(items) - 1: items[sel], items[sel + 1] = items[sel + 1], items[sel]; sel += 1; save(items)
+                elif k == "K" and sel > 0: items[sel], items[sel - 1] = items[sel - 1], items[sel]; sel -= 1; save(items)
+            mtime = os.path.getmtime(PATH) if os.path.exists(PATH) else 0
+            draw()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old); sys.stdout.write(R + "\x1b[?25h\x1b[2J\x1b[H")
+main()

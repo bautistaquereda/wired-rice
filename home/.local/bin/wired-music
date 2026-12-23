@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+# wired-music: panel de "now playing" con carátula en ascii y controles de teclado
+#   espacio = play/pausa · n = siguiente · b = anterior/reiniciar · + / - = volumen · q = salir
+import os, sys, time, shutil, subprocess, hashlib, select, termios, tty, urllib.request
+from PIL import Image
+
+P, L, F, D, X, H, RST = ("\x1b[38;2;245;169;200m", "\x1b[38;2;255;196;220m", "\x1b[38;2;232;221;230m",
+                         "\x1b[38;2;110;100;112m", "\x1b[38;2;42;35;50m", "\x1b[38;2;224;96;126m", "\x1b[0m")
+CACHE = os.path.expanduser("~/.cache/wired/art"); os.makedirs(CACHE, exist_ok=True)
+RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
+FMT = "{{playerName}}\t{{status}}\t{{title}}\t{{artist}}\t{{album}}\t{{mpris:artUrl}}\t{{mpris:length}}\t{{position}}\t{{volume}}"
+
+def pc(*args):
+    try: return subprocess.run(["playerctl", *args], capture_output=True, text=True, timeout=2).stdout.strip()
+    except Exception: return ""
+
+last_player = None
+def pick():
+    global last_player
+    players = [p for p in pc("-l").split("\n") if p]
+    if not players: return None
+    playing = [p for p in players if pc("-p", p, "status") == "Playing"]
+    if last_player in playing: return last_player
+    if playing: last_player = playing[0]
+    elif last_player not in players: last_player = players[0]
+    return last_player
+
+def meta(p):
+    f = pc("-p", p, "metadata", "--format", FMT).split("\t")
+    return dict(zip(["player", "status", "title", "artist", "album", "art", "length", "pos", "vol"], f + [""] * 9)) if len(f) >= 2 else None
+
+art_key, art_lines = None, []
+def art(url, w, h):
+    # carátula en ascii: cada celda lleva fondo con el color real (apagado) y un carácter
+    # más claro elegido por luminancia + bordes, con supersampling 4x para más detalle
+    global art_key, art_lines
+    key = (url, w, h)
+    if key == art_key: return art_lines
+    art_key, art_lines = key, []
+    if not url: return art_lines
+    try:
+        if url.startswith("file://"): path = urllib.request.url2pathname(url[7:])
+        else:
+            path = os.path.join(CACHE, hashlib.sha1(url.encode()).hexdigest() + ".img")
+            if not os.path.exists(path):
+                with urllib.request.urlopen(url, timeout=5) as r, open(path, "wb") as fh: fh.write(r.read())
+        # como el popup de la barra de arriba: portada pixelada en cuadrados de color
+        # (medio bloque ▀ = 2 píxeles cuadrados por celda) con scanlines suaves y esquinas "+".
+        im = Image.open(path).convert("RGB").resize((w, h * 2), Image.BOX)
+        for y in range(h):
+            line = ""
+            for x in range(w):
+                t = im.getpixel((x, y * 2)); b2 = im.getpixel((x, y * 2 + 1))
+                b2 = tuple(int(c * 0.72) for c in b2)          # scanline: fila de abajo más oscura
+                line += "\x1b[38;2;%d;%d;%dm\x1b[48;2;%d;%d;%dm▀" % (t + b2)
+            art_lines.append(line + RST)
+    except Exception:
+        art_lines = []
+    return art_lines
+
+def mmss(us):
+    try: s = int(float(us) / 1e6)
+    except Exception: return "--:--"
+    return (f"{s//3600}:" if s >= 3600 else "") + f"{s//60%60 if s>=3600 else s//60:02d}:{s%60:02d}"
+
+def cut(s, n): return s if len(s) <= n else s[:max(0, n - 1)] + "…"
+
+def draw(m):
+    cols, lines = shutil.get_terminal_size((80, 24))
+    inner = cols - 4
+    name = (m["player"].split(".")[0] if m else "null")
+    head = f"+-- {P}now_playing{D} "; tail = f" {name} --+"
+    rows = ["  " + D + head + "-" * max(1, inner - 17 - len(tail)) + tail + RST]
+    if not m or not m["title"]:
+        rows.append(f"  {D}-- no signal --{RST}")
+        sys.stdout.write("\x1b[H\x1b[2J" + "\n".join(rows[:lines])); sys.stdout.flush(); return
+    playing = m["status"] == "Playing"
+    roomy = lines >= 14
+    if roomy: rows.append("")
+    # carátula: ocupa todo el alto disponible a la izquierda (celdas 2:1 -> ancho = 2 x alto)
+    ah = max(0, min(lines - len(rows), 18)); aw = ah * 2
+    if cols - aw - 8 < 26: aw = max(0, cols - 34); aw -= aw % 2; ah = aw // 2
+    if ah < 3: aw = ah = 0
+    side = cols - aw - (8 if aw else 4)
+    a = art(m["art"], aw, ah) if aw else []
+    try: vol = float(m["vol"])
+    except Exception: vol = -1
+    try: p = max(0.0, min(1.0, float(m["pos"]) / float(m["length"])))
+    except Exception: p = 0.0
+    t0, t1 = mmss(m["pos"]), mmss(m["length"])
+    n = max(6, side - len(t0) - len(t1) - 4); f = round(p * n)
+    bar = "=" * max(0, f - 1) + (">" if f else "") + "-" * (n - f)
+    info = [f"{F}\x1b[1m{cut(m['title'].lower(), side)}{RST}",
+            f"{P}> {cut(m['artist'].lower(), side - 2)}{RST}",
+            f"{D}# {cut(m['album'].lower(), side - 2)}{RST}"]
+    if roomy: info.append("")
+    info.append(f"{D}status: {P if playing else D}{'playing' if playing else m['status'].lower()}{RST}")
+    if vol >= 0:
+        vn = max(4, min(20, side - 10)); vf = round(vol * vn)
+        info.append(f"{D}vol [{P}{'#'*vf}{D}{'.'*(vn-vf)}] {F}{round(vol*100)}%{RST}")
+    if roomy: info.append("")
+    info.append(f"{F}{t0} {D}[{P}{bar[:f]}{D}{bar[f:]}] {D}{t1}{RST}")
+    if roomy: info.append("")
+    ctl = [("b", "prev"), ("spc", "pause" if playing else "play"), ("n", "next"), ("+/-", "vol"), ("q", "quit")]
+    line, plain = "", ""
+    for k, v in ctl:
+        piece = f"[{k}] {v}  "
+        if len(plain) + len(piece) > side: break
+        plain += piece; line += f"{D}[{P}{k}{D}] {v}  "
+    info.append(line + RST)
+    for i in range(max(len(a), len(info))):
+        left = a[i] if i < len(a) else " " * aw
+        right = info[i] if i < len(info) else ""
+        rows.append("  " + left + ("    " if aw else "") + right)
+    sys.stdout.write("\x1b[H\x1b[2J" + "\n".join(rows[:lines])); sys.stdout.flush()
+
+def key(p, k, m):
+    if not p: return
+    if k == " ": pc("-p", p, "play-pause")
+    elif k == "n": pc("-p", p, "next")
+    elif k == "b":
+        try: pos = float(m["pos"]) / 1e6 if m else 0
+        except Exception: pos = 0
+        pc("-p", p, "position", "0") if pos > 3 else pc("-p", p, "previous")
+    elif k in "+=": pc("-p", p, "volume", "0.05+")
+    elif k in "-_": pc("-p", p, "volume", "0.05-")
+
+def main():
+    if "--once" in sys.argv:
+        p = pick(); draw(meta(p) if p else None); return
+    fd = sys.stdin.fileno(); old = termios.tcgetattr(fd); tty.setcbreak(fd)
+    sys.stdout.write("\x1b[?25l")
+    try:
+        m = None; t0 = 0
+        while True:
+            if time.time() - t0 > 0.7:
+                p = pick(); m = meta(p) if p else None; draw(m); t0 = time.time()
+            r, _, _ = select.select([sys.stdin], [], [], 0.2)
+            if r:
+                k = sys.stdin.read(1)
+                if k in "qQ": break
+                key(p, k, m); t0 = 0
+    except KeyboardInterrupt:
+        pass
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old); sys.stdout.write(RST + "\x1b[?25h\x1b[2J\x1b[H")
+main()

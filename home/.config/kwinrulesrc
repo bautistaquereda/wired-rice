@@ -1,0 +1,11 @@
+[General]
+Order=wired-titlebars
+
+[wired-titlebars]
+Description=wired: force title bar on spotify, whatsapp and ghostty
+decorationpolicy=server
+decorationpolicyrule=2
+noborder=false
+wmclass=com.spotify.Client|com.rtosta.zapzap|spotify|zapzap|com.mitchellh.ghostty|wired\\..*
+wmclasscomplete=false
+wmclassmatch=3

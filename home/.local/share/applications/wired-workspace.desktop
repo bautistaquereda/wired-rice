@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Wired Workspace
+Comment=Opens the rice panels (btop, music, clock, cava, info) tiled on their own desktop
+Exec=wired-workspace
+Icon=wired-navi-pixel
+Terminal=false
+Categories=Utility;

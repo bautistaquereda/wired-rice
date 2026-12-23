@@ -1,0 +1,39 @@
+# ── wired pastel :: ghostty ─────────────────────────────
+theme = wired-pastel
+
+# fuente: monoespaciada y sin ligaduras (-> != == se ven como ascii puro)
+font-family = JetBrains Mono
+font-size = 12
+font-feature = -calt
+font-feature = -liga
+font-feature = -dlig
+
+# ventana (tamaño inicial en caracteres: entra fastfetch completo)
+window-width = 120
+window-height = 32
+background-opacity = 0.92
+background-blur = true
+window-padding-x = 16
+window-padding-y = 12
+window-padding-balance = true
+window-padding-color = background
+window-decoration = server
+window-theme = ghostty
+gtk-titlebar = true
+gtk-tabs-location = bottom
+gtk-custom-css = wired.css
+
+# cursor: bloque rosa titilando, estilo terminal vieja
+cursor-style = block
+cursor-style-blink = true
+shell-integration-features = no-cursor
+mouse-hide-while-typing = true
+
+# divisiones
+split-divider-color = #3a3340
+unfocused-split-opacity = 0.65
+unfocused-split-fill = #0b0a0f
+
+# efecto crt sutil (comentá esta línea para desactivarlo)
+custom-shader = shaders/wired-crt.glsl
+custom-shader-animation = false

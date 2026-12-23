@@ -1,0 +1,3 @@
+[ ] probar el efecto glitch abriendo ventanas
+[ ] bloquear la pantalla con Meta+L
+[x] armar desk 2

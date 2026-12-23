@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# wired-pink-apps: gives a pink icon to every installed app that doesn't have one yet (run after installing apps)
+python3 -I ~/.local/share/wired/pinkify-extra.py --auto
+kbuildsycoca6 >/dev/null 2>&1 || true

@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "org.wired.desktops",
+    "Name": "Wired Desktops",
+    "Description": "ASCII virtual desktop switcher",
+    "Icon": "virtual-desktops",
+    "Authors": [{ "Name": "wired" }],
+    "License": "MIT",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}
