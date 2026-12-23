@@ -78,6 +78,9 @@ run python3 -I "$HOME/.local/share/wired/pinkify-icons.py"   # Papirus-Wired-Pin
 run /usr/libexec/plasma-changeicons Papirus-Wired-Pink
 run "$HOME/.local/bin/wired-pink-apps"                   # apps that Papirus doesn't know
 if [ -d "$HOME/.local/lib/claude-desktop/resources" ]; then run "$HOME/.local/bin/wired-claude-tray"; fi   # pink tray icon
+if flatpak info com.rtosta.zapzap >/dev/null 2>&1 && [ -f "$HOME/.var/app/com.rtosta.zapzap/wired/sitecustomize.py" ]; then   # pink zapzap tray icon
+  run flatpak override --user --env=PYTHONPATH="$HOME/.var/app/com.rtosta.zapzap/wired" com.rtosta.zapzap
+fi
 
 # pixel/line icons on the desktop folders (only for folders that exist)
 DESK="$(xdg-user-dir DESKTOP 2>/dev/null || true)"; { [ -z "$DESK" ] || [ "$DESK" = "$HOME" ]; } && DESK="$HOME/Desktop"

@@ -60,6 +60,7 @@ To add a new file to the rice, add its path to `manifest.txt` first.
 | `wired-pink-apps` | pink icon for apps installed later that don't have one |
 | `python3 ~/.local/share/wired/pinkify-icons.py` | rebuild the pink icon theme (after a Papirus update) |
 | `wired-claude-tray` | pink Claude tray icon (after Claude updates; restart Claude) |
+| `flatpak override --user --unset-env=PYTHONPATH com.rtosta.zapzap` | back to the green ZapZap tray icon (the pink one is a small python patch in `~/.var/app/com.rtosta.zapzap/wired`) |
 | `wired-log`, `wired-todo` | journal viewer / ascii todo list (not in the workspace, run them in any terminal) |
 
 ## Notes

@@ -70,5 +70,8 @@
 .config/gtk-3.0/settings.ini
 .config/gtk-4.0/settings.ini
 
+# zapzap (flatpak): pink tray icon patch, enabled by install.sh with a flatpak override
+?.var/app/com.rtosta.zapzap/wired/sitecustomize.py
+
 # wallpaper
 Imágenes/wallpapers
