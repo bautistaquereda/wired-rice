@@ -28,10 +28,11 @@ WALL_NAME="61352_serial_experiments_lain.jpg"
 
 # ── 1. packages ────────────────────────────────────────────────────────────────
 PKGS=(papirus-icon-theme jetbrains-mono-fonts-all ghostty rofi cava btop fastfetch playerctl
-      python3-pillow ImageMagick libdnf5-plugin-actions qt6-qttools)
+      python3-pillow ImageMagick libdnf5-plugin-actions qt6-qttools kwin-effect-roundcorners)
 if [ $SUDO = 1 ]; then
   step "packages"
   if ! rpm -q ghostty >/dev/null 2>&1; then run sudo dnf -y copr enable scottames/ghostty; fi
+  if ! rpm -q kwin-effect-roundcorners >/dev/null 2>&1; then run sudo dnf -y copr enable matinlotfali/KDE-Rounded-Corners; fi   # pink window outline
   missing=(); for p in "${PKGS[@]}"; do rpm -q "$p" >/dev/null 2>&1 || missing+=("$p"); done
   if [ ${#missing[@]} -gt 0 ]; then run sudo dnf -y install "${missing[@]}"; else note "all packages already installed"; fi
 fi
@@ -96,6 +97,7 @@ step "kwin + plasma"
 run qdbus-qt6 org.kde.KWin /KWin reconfigure
 run qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect scale
 run qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect wired_glitch
+run qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect kwin4_effect_shapecorners
 run kbuildsycoca6
 run systemctl --user reset-failed plasma-plasmashell.service
 run systemctl --user start plasma-plasmashell.service

@@ -39,6 +39,7 @@ To add a new file to the rice, add its path to `manifest.txt` first.
 | login screen (same style, line icons) | `.local/share/wired/login-theme`, installed by `wired-login-theme` (sudo) |
 | no blur on the lock screen (+ dnf hook that re-applies it after updates) | `wired-lock-noblur` (sudo) |
 | tiling: Krohnkite (patched to keep title bars on maximized windows), title bar rules, pink glow | `.local/share/kwin/scripts/krohnkite`, `.config/kwinrc`, `kwinrulesrc`, `breezerc` |
+| pink outline on the active window (KDE Rounded Corners, copr `matinlotfali/KDE-Rounded-Corners`, settings in `kwinrc [Round-Corners]`) | `kwin-effect-roundcorners` |
 | glitch effect when windows open/close | `.local/share/kwin/effects/wired_glitch` |
 | shortcuts (ctrl+alt+c ghostty, ctrl+alt+b rofi) | `.config/kglobalshortcutsrc` |
 | desktop folder icons (thin pink line art) | `.local/share/icons/wired-desk` |
@@ -64,5 +65,5 @@ To add a new file to the rice, add its path to `manifest.txt` first.
 ## Notes
 
 - Made for 1920x1080; desktop widget positions are stored for that resolution.
-- Ghostty comes from the `scottames/ghostty` copr.
+- Ghostty comes from the `scottames/ghostty` copr, the window outline from `matinlotfali/KDE-Rounded-Corners`.
 - Claude tray icon, Postman / MySQL Workbench / Zenmap / Burp launchers are handled by `wired-pink-apps` if those apps are installed.

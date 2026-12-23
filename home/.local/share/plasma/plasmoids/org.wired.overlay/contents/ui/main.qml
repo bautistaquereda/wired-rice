@@ -106,7 +106,7 @@ PlasmoidItem {
         T {
             id: m
             anchors.centerIn: parent
-            anchors.verticalCenterOffset: parent.height * 0.18
+            anchors.verticalCenterOffset: parent.height * 0.38
             font.pixelSize: 16; color: root.light
             property int shown: 0
             text: root.msg.substring(0, shown) + (shown < root.msg.length && shown > 0 ? "_" : "")

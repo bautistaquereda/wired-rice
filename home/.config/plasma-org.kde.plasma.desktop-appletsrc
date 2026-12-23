@@ -286,4 +286,4 @@ SlidePaths=file:///home/sh1zzen/Imágenes/wallpapers
 
 [ScreenMapping]
 itemsOnDisabledScreens=
-screenMapping=desktop:/trash:⁄.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/postman_postman.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Carpetas,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/MySQL Workbench.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Juegos,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Programas,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Coding,0,f16ced00-05b1-49a2-b019-e146206e1626
+screenMapping=desktop:/postman_postman.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Juegos,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Coding,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/MySQL Workbench.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/trash:⁄.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Programas,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Carpetas,0,f16ced00-05b1-49a2-b019-e146206e1626

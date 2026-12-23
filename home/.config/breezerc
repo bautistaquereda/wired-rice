@@ -1,5 +1,7 @@
 [Common]
-OutlineIntensity=OutlineMaximum
+OutlineEnabled=false
+OutlineIntensity=OutlineOff
+RoundedCorners=false
 ShadowColor=245,169,200
 ShadowSize=ShadowSmall
 ShadowStrength=255
