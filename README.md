@@ -6,6 +6,27 @@ Serial Experiments Lain / "Wired" rice for **Fedora KDE Plasma 6** — pastel pi
 +-- PROTOCOL 7 :: present day, present time --+
 ```
 
+## Screenshots
+
+**Desktop**: the wallpaper carries the wired overlay (PROTOCOL 7, time, messages, uptime) under thin line-art icons. The top bar has music, stats, status icons and a pixel clock; the text dock sits at the bottom.
+![desktop](screenshots/desktop.png)
+
+**Tiling**: Krohnkite inside KWin, a pink outline on the active window, Ghostty with the NAVI fastfetch logo, and the pink icon theme in Dolphin.
+![tiling](screenshots/tiling.png)
+
+**desk 2**: `wired-workspace` opens btop, a pixel clock, now playing, system info and cava.
+![workspace](screenshots/workspace.png)
+
+**Top bar menus**: now playing with the album art in ascii, detailed stats, and sound / wifi / bluetooth / power.
+![top bar menus](screenshots/top-bar-menus.png)
+
+**Launcher**: rofi, `ctrl+alt+b`.
+![launcher](screenshots/launcher.png)
+
+**Lock screen** (no blur) and **login screen**:
+![lock screen](screenshots/lock-screen.png)
+![login screen](screenshots/login-screen.png)
+
 ## Reinstall after formatting
 
 1. Install Fedora KDE, log in once.
