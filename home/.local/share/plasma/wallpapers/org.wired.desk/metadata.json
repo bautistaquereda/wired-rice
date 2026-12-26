@@ -1,0 +1,13 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "KPlugin": {
+    "Id": "org.wired.desk",
+    "Name": "Wired Desk",
+    "Description": "Wallpaper with scanlines and the wired overlay (protocol 7, time, messages, uptime) drawn under the desktop icons",
+    "Icon": "preferences-desktop-wallpaper",
+    "Authors": [{ "Name": "wired" }],
+    "License": "MIT",
+    "Version": "1.0"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

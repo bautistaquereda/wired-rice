@@ -17,11 +17,10 @@
 .local/share/plasma/plasmoids/org.wired.desktops
 .local/share/plasma/plasmoids/org.wired.dock
 .local/share/plasma/plasmoids/org.wired.nowplaying
-.local/share/plasma/plasmoids/org.wired.overlay
-.local/share/plasma/plasmoids/org.wired.pulse
 .local/share/plasma/plasmoids/org.wired.stats
 .local/share/plasma/plasmoids/org.wired.status
 .local/share/plasma/wallpapers/org.wired.lock
+.local/share/plasma/wallpapers/org.wired.desk
 .local/share/kwin/effects/wired_glitch
 .local/share/kwin/scripts/krohnkite
 

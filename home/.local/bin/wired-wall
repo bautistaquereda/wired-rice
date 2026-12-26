@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # wired-wall: fondos para el rice Wired Pastel
 #   wired-wall <imagen>     -> pone esa imagen en escritorio y pantalla de bloqueo
-#   wired-wall              -> presentación con ~/Imágenes/wallpapers (cambia cada 15 min)
+#   wired-wall              -> presentación con ~/Imágenes/wallpapers (cambia cada 15 min; sin el overlay del wired)
 #   wired-wall <min>m       -> presentación con otro intervalo, ej: wired-wall 5m
 DIR="$(xdg-user-dir PICTURES 2>/dev/null || echo "$HOME/Pictures")/wallpapers"
 lock() {
@@ -11,9 +11,18 @@ lock() {
   kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file://$1"
   kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key PreviewImage "file://$1"
 }
+desk() {
+  # desktop uses the wired wallpaper (image + scanlines + overlay texts, under the icons)
+  qdbus-qt6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "
+for (const d of desktops()) {
+  d.wallpaperPlugin = 'org.wired.desk';
+  d.currentConfigGroup = ['Wallpaper', 'org.wired.desk', 'General'];
+  d.writeConfig('Image', 'file://$1');
+}" >/dev/null
+}
 if [ -f "$1" ]; then
   img=$(realpath "$1")
-  plasma-apply-wallpaperimage "$img" && lock "$img" && echo "wallpaper + lock screen -> $img"
+  desk "$img" && lock "$img" && echo "wallpaper + lock screen -> $img"
   exit
 fi
 if [ -n "$1" ] && [[ ! "$1" =~ ^[0-9]+m$ ]]; then

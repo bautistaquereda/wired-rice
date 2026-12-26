@@ -33,7 +33,7 @@ To add a new file to the rice, add its path to `manifest.txt` first.
 |---|---|
 | colors (WiredPastel), fonts (JetBrains Mono), icon theme setting | `.config/kdeglobals`, `.local/share/color-schemes` |
 | top bar + dock widgets: music (scrolling title), stats, status, clock, dock, desk switcher | `.local/share/plasma/plasmoids/org.wired.*` |
-| desktop overlay (PROTOCOL 7, messages) + corner pulse (uptime/load) | `org.wired.overlay`, `org.wired.pulse` |
+| desktop wallpaper with the wired overlay (scanlines, PROTOCOL 7, time, messages, uptime) — drawn under the icons, so the whole desktop stays clickable | `.local/share/plasma/wallpapers/org.wired.desk` |
 | panel layout + desktop widgets positions | `.config/plasma-org.kde.plasma.desktop-appletsrc` |
 | lock screen (block clock, texts) | `.local/share/plasma/wallpapers/org.wired.lock`, `.config/kscreenlockerrc` |
 | login screen (same style, line icons) | `.local/share/wired/login-theme`, installed by `wired-login-theme` (sudo) |
@@ -53,7 +53,7 @@ To add a new file to the rice, add its path to `manifest.txt` first.
 | command | does |
 |---|---|
 | `wired-workspace` / `wired-workspace close` | opens / closes the panels on desk 2 |
-| `wired-wall <image>` | wallpaper for desktop + lock screen (`wired-wall` alone = slideshow) |
+| `wired-wall <image>` | wallpaper for desktop + lock screen (`wired-wall` alone = slideshow, without the overlay) |
 | `sudo wired-login <image>` | login screen wallpaper |
 | `sudo wired-login-theme [--undo]` | wired login screen / back to Fedora's |
 | `sudo wired-lock-noblur [--undo]` | lock screen without blur / with KDE's blur |

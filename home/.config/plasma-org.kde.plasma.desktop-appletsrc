@@ -244,33 +244,25 @@ length=4
 AppletOrder=274;275;276;277;278;279;280;281;297;298;299
 
 [Containments][79]
-ItemGeometries-1920x1080=Applet-307:32,880,192,96,0;Applet-306:224,0,1696,976,0;
-ItemGeometriesHorizontal=Applet-307:32,880,192,96,0;Applet-306:224,0,1696,976,0;
+ItemGeometries-1920x1080=
+ItemGeometriesHorizontal=
 activityId=f16ced00-05b1-49a2-b019-e146206e1626
 formfactor=0
 immutability=1
 lastScreen=0
 location=0
 plugin=org.kde.plasma.folder
-wallpaperplugin=org.kde.image
-
-[Containments][79][Applets][306]
-immutability=1
-plugin=org.wired.overlay
-
-[Containments][79][Applets][307]
-immutability=1
-plugin=org.wired.pulse
+wallpaperplugin=org.wired.desk
 
 [Containments][79][ConfigDialog]
 DialogHeight=630
 DialogWidth=810
 
 [Containments][79][General]
-changedPositions={"desktop:/Carpetas":["1920x1080","0","1"],"desktop:/Coding":["1920x1080","1","1"],"desktop:/Juegos":["1920x1080","1","0"],"desktop:/trash:⁄.desktop":["1920x1080","2","0"]}
+changedPositions={"desktop:/Carpetas":["1920x1080","0","1"],"desktop:/Juegos":["1920x1080","1","0"],"desktop:/Maraton Marvel - con clic y colores.ods":["1920x1080","3","2"],"desktop:/Maraton Marvel - para marcar con x.ods":["1920x1080","4","0"]}
 iconSize=3
 lastResolution=1920x1080
-positions={"1920x1080":["3","17","desktop:/trash:⁄.desktop","2","0","desktop:/Carpetas","0","1","desktop:/Coding","1","1","desktop:/Juegos","1","0","desktop:/Programas","0","0"]}
+positions={"1920x1080":["5","17","desktop:/Carpetas","0","1","desktop:/Maraton Marvel - para marcar con x.ods","4","0","desktop:/Coding","1","1","desktop:/Juegos","1","0","desktop:/trash:⁄.desktop","2","0","desktop:/Maraton Marvel - con clic y colores.ods","3","2","desktop:/Programas","0","0"]}
 sortMode=-1
 
 [Containments][79][Wallpaper][org.kde.image][General]
@@ -284,6 +276,9 @@ Order=1
 SlideInterval=900
 SlidePaths=file:///home/sh1zzen/Imágenes/wallpapers
 
+[Containments][79][Wallpaper][org.wired.desk][General]
+Image=file:///home/sh1zzen/Imágenes/wallpapers/61352_serial_experiments_lain.jpg
+
 [ScreenMapping]
 itemsOnDisabledScreens=
-screenMapping=desktop:/postman_postman.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Juegos,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Coding,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/MySQL Workbench.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/trash:⁄.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Programas,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Carpetas,0,f16ced00-05b1-49a2-b019-e146206e1626
+screenMapping=desktop:/Maraton Marvel - para marcar con x.ods,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/MySQL Workbench.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Programas,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Juegos,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/postman_postman.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/trash:⁄.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Maraton Marvel - con clic y colores.ods,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Coding,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Carpetas,0,f16ced00-05b1-49a2-b019-e146206e1626
