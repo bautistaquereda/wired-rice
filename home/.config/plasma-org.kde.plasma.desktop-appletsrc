@@ -259,10 +259,11 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][79][General]
-changedPositions={"desktop:/Carpetas":["1920x1080","0","1"],"desktop:/Juegos":["1920x1080","1","0"],"desktop:/Maraton Marvel - con clic y colores.ods":["1920x1080","3","2"],"desktop:/Maraton Marvel - para marcar con x.ods":["1920x1080","4","0"]}
+changedPositions={"desktop:/Carpetas":["1920x1080","0","1"]}
 iconSize=3
 lastResolution=1920x1080
-positions={"1920x1080":["5","17","desktop:/Carpetas","0","1","desktop:/Maraton Marvel - para marcar con x.ods","4","0","desktop:/Coding","1","1","desktop:/Juegos","1","0","desktop:/trash:⁄.desktop","2","0","desktop:/Maraton Marvel - con clic y colores.ods","3","2","desktop:/Programas","0","0"]}
+positions={"1920x1080":["3","17","desktop:/Juegos","1","0","desktop:/trash:⁄.desktop","2","0","desktop:/Carpetas","0","1","desktop:/Coding","1","1","desktop:/Programas","0","0"]}
+previewPlugins=audiothumbnail,blenderthumbnail,comicbookthumbnail,cursorthumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,ffmpegthumbs,fontthumbnail,gsthumbnail,imagethumbnail,jpegthumbnail,kraorathumbnail,mobithumbnail,opendocumentthumbnail,rawthumbnail,svgthumbnail,textthumbnail,windowsexethumbnail,windowsimagethumbnail
 sortMode=-1
 
 [Containments][79][Wallpaper][org.kde.image][General]
@@ -281,4 +282,4 @@ Image=file:///home/sh1zzen/Imágenes/wallpapers/61352_serial_experiments_lain.jp
 
 [ScreenMapping]
 itemsOnDisabledScreens=
-screenMapping=desktop:/Maraton Marvel - para marcar con x.ods,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/MySQL Workbench.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Programas,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Juegos,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/postman_postman.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/trash:⁄.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Maraton Marvel - con clic y colores.ods,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Coding,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Carpetas,0,f16ced00-05b1-49a2-b019-e146206e1626
+screenMapping=desktop:/Juegos,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/postman_postman.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/trash:⁄.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Programas,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Carpetas,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/MySQL Workbench.desktop,0,f16ced00-05b1-49a2-b019-e146206e1626,desktop:/Coding,0,f16ced00-05b1-49a2-b019-e146206e1626

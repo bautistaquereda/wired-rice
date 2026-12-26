@@ -53,6 +53,10 @@ soleWindowNoGaps=false
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][1e5547b8-f223-47a8-b0c9-80d2cafb08f7][97d99d58-7a3c-4d5e-b5c5-b68568741f73]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][66e91221-d4cc-49fd-81cf-d16793bcd701][97d99d58-7a3c-4d5e-b5c5-b68568741f73]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
@@ -66,6 +70,10 @@ padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][8f1e4f0b-49c3-4831-9b2f-47b1f6fab129][97d99d58-7a3c-4d5e-b5c5-b68568741f73]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][be3de1ef-6761-4401-8791-abcf84c59bcd][97d99d58-7a3c-4d5e-b5c5-b68568741f73]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
